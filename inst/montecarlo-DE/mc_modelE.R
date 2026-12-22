@@ -1,6 +1,6 @@
 # Model E Monte Carlo (monograph Chapter 7, design "Model E").
 # Rscript mc_modelE.R [R] [cores]
-# DGP: roy_dynamic_sim(N = 1000, T = 10), mu_k = 0, sd_k = 0.25, sigma_e = 0.3,
+# DGP: roy_dynamic_sim(N = 1000, n_periods = 10), mu_k = 0, sd_k = 0.25, sigma_e = 0.3,
 # cost = 0.1 + 0.1 x, lambda = 0.1, beta = 0.95, psi in {0, 0.1}.
 # Estimators: CCP (Hotz-Miller) and NFXP. Static comparison on the final-period
 # cross-section: naive earnings gap and the Gaussian Roy model (Heckman
@@ -15,7 +15,7 @@ truth0 <- c(mu0 = 1, sigma0 = 0.3, mu_k = 0, sd_k = 0.25, sigma_e = 0.3, psi = N
 
 one <- function(r, psi) {
   set.seed(7e5 + 1e4 * psi + r)
-  p <- roy_dynamic_sim(1000, T = 10, psi = psi)
+  p <- roy_dynamic_sim(1000, n_periods = 10, psi = psi)
   tr <- truth0; tr["psi"] <- psi
   res <- list()
   for (m in c("ccp", "nfxp")) {

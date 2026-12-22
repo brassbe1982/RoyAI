@@ -1,3 +1,26 @@
+# RoyAI 0.3.1
+
+Changes requested in the CRAN review of 0.3.0. Estimates, likelihoods and
+defaults of the estimators are unchanged.
+
+* `roy_dynamic_solve()` and `roy_dynamic_sim()`: the argument `T` is now
+  `n_periods`, and the element `T` of their results and of `roy_dynamic()`
+  fits is `n_periods` too. Code that calls `roy_dynamic_sim(N, T = 8)` must be
+  changed to `roy_dynamic_sim(N, n_periods = 8)`.
+* `download_piaac_puf()` has no default destination: `dest` must be given. A
+  country that cannot be downloaded is skipped with a message instead of
+  stopping with an error.
+* No example uses `\dontrun{}`. `read_soc_2010_2018()` runs on a small
+  illustrative workbook in `inst/extdata/`; `download_piaac_puf()` is in
+  `\donttest{}` and writes to `tempdir()`. The examples of
+  `roy_copula_select()` and `roy_mc()` are shorter and run without
+  `\donttest{}`.
+* The help page of `roy_copula_families` describes its value; that of
+  `roy_dynamic_solve()` describes the structure of its result in more detail.
+* The research scripts (`inst/scripts/` and the Monte Carlo scripts) are no
+  longer in the package tarball. They stay in the GitHub repository; the Monte
+  Carlo summary tables are still installed.
+
 # RoyAI 0.3.0
 
 First release prepared for CRAN. No change to estimates, likelihoods or

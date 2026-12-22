@@ -187,11 +187,11 @@ roy_sim_B <- function(n = 3000,
 #' @return An object of class `roy_mc` with `summary` (data frame), `estimates`
 #'   and `se` (R x p matrices) and `failures`.
 #' @examples
-#' \donttest{
-#' mc <- roy_mc(function() roy_sim_A(1000),
-#'              function(d) roy(y ~ x1 + x2, d ~ x1 + x2 + z, data = d), R = 20)
+#' # few replications of the fast two-step estimator; use R = 500 or more in research
+#' mc <- roy_mc(function() roy_sim_A(500),
+#'              function(d) roy(y ~ x1 + x2, d ~ x1 + x2 + z, data = d, method = "twostep"),
+#'              R = 10, seed = 1)
 #' mc
-#' }
 #' @export
 roy_mc <- function(sim, fit, R = 100, truth = NULL, level = 0.95, seed = NULL, progress = FALSE) {
   if (!is.null(seed)) set.seed(seed)

@@ -521,10 +521,9 @@ soc18_to_soc10 <- function(x, xwalk, measures) {
 #' @param path Path to `soc_2010_to_2018_crosswalk.xlsx` from BLS.
 #' @return Data frame with `soc2010` and `soc2018`.
 #' @examples
-#' \dontrun{
-#' # needs soc_2010_to_2018_crosswalk.xlsx from the U.S. Bureau of Labor Statistics
-#' xw <- read_soc_2010_2018("soc_2010_to_2018_crosswalk.xlsx")
-#' }
+#' # a small file with the layout of the BLS workbook (three illustrative rows)
+#' f <- system.file("extdata", "soc_crosswalk_example.xlsx", package = "RoyAI")
+#' if (requireNamespace("readxl", quietly = TRUE)) read_soc_2010_2018(f)
 #' @export
 read_soc_2010_2018 <- function(path) {
   if (!requireNamespace("readxl", quietly = TRUE)) stop("install the 'readxl' package")
@@ -541,35 +540,48 @@ read_soc_2010_2018 <- function(path) {
 #' Fetches `prg<cnt>p2.csv` (or the zipped CSV where the OECD distributes a
 #' zip) from the OECD PIAAC public-use file server
 #' (\url{https://webfs.oecd.org/piaac/index.html}). By downloading you accept
-#' the OECD terms of use for the PIAAC data.
+#' the OECD terms of use for the PIAAC data. Files already in `dest` are not
+#' downloaded again. A country whose file cannot be downloaded is skipped with
+#' a message.
 #'
 #' @param countries ISO3 codes; defaults to [piaac_analysis_countries()].
-#' @param dest Destination folder.
+#' @param dest Destination folder, created if it does not exist. There is no
+#'   default: nothing is written unless you name a folder.
 #' @param base Base URL of the Cycle 2 CSV folder.
-#' @return Paths of the CSV files, invisibly.
+#' @return Character vector with the paths of the CSV files that are in `dest`,
+#'   invisibly; countries that could not be downloaded are left out.
 #' @examples
-#' \dontrun{
-#' # needs an internet connection; downloads one country file of several MB
-#' files <- download_piaac_puf("CHL", dest = tempdir())
+#' \donttest{
+#' # needs an internet connection; downloads one country file of about 13 MB
+#' files <- download_piaac_puf("KOR", dest = tempdir())
+#' basename(files)
+#' unlink(files)
 #' }
 #' @export
-download_piaac_puf <- function(countries = piaac_analysis_countries()$iso3, dest = ".",
+download_piaac_puf <- function(countries = piaac_analysis_countries()$iso3, dest,
                                base = "https://webfs.oecd.org/piaac/cy2-puf-data/CSV/") {
+  if (missing(dest) || !is.character(dest) || length(dest) != 1L || is.na(dest))
+    stop("name the destination folder in 'dest', for example dest = tempdir()")
+  old <- options(timeout = max(1800, getOption("timeout")))
+  on.exit(options(old), add = TRUE)
   dir.create(dest, showWarnings = FALSE, recursive = TRUE)
-  old <- options(timeout = max(1800, getOption("timeout"))); on.exit(options(old))
+  fetch <- function(url, file)
+    tryCatch(utils::download.file(url, file, mode = "wb", quiet = TRUE) == 0,
+             error = function(e) FALSE, warning = function(w) FALSE)
   out <- character(0)
   for (cc in tolower(countries)) {
     f <- file.path(dest, sprintf("prg%sp2.csv", cc))
-    if (file.exists(f)) { out <- c(out, f); next }
-    ok <- tryCatch(utils::download.file(paste0(base, basename(f)), f, mode = "wb", quiet = TRUE) == 0,
-                   error = function(e) FALSE, warning = function(w) FALSE)
-    if (!ok) {
-      if (file.exists(f)) file.remove(f)
+    if (!file.exists(f) && !fetch(paste0(base, basename(f)), f)) {
+      unlink(f)                                       # drop a partial download
       z <- tempfile(fileext = ".zip")
-      utils::download.file(paste0(base, sprintf("prg%sp2_csv.zip", cc)), z, mode = "wb", quiet = TRUE)
-      utils::unzip(z, files = basename(f), exdir = dest)
+      if (fetch(paste0(base, sprintf("prg%sp2_csv.zip", cc)), z))
+        tryCatch(utils::unzip(z, files = basename(f), exdir = dest),
+                 error = function(e) NULL, warning = function(w) NULL)
+      unlink(z)
     }
-    out <- c(out, f)
+    if (file.exists(f)) out <- c(out, f)
+    else message("No PIAAC file downloaded for '", toupper(cc), "': ", base,
+                 " could not be reached or has no file for this code.")
   }
   invisible(out)
 }

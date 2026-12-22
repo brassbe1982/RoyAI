@@ -6,7 +6,7 @@
 \usage{
 roy_dynamic_sim(
   N,
-  T = 10,
+  n_periods = 10,
   mu0 = 1,
   sigma0 = 0.3,
   mu_k = 0,
@@ -21,7 +21,7 @@ roy_dynamic_sim(
 \arguments{
 \item{N}{workers}
 
-\item{T}{periods}
+\item{n_periods}{number of periods}
 
 \item{mu0, sigma0}{human-only earnings mean and sd}
 
@@ -42,14 +42,14 @@ long data.frame with \code{id}, \code{t}, \code{s}, \code{y}, \code{x}, potentia
 \code{y0}, \code{y1}, true \code{kappa} and beliefs \code{m}, \code{n}
 }
 \description{
-Simulates \code{N} workers over \code{T} periods from the dynamic Roy model with
+Simulates \code{N} workers over \code{n_periods} periods from the dynamic Roy model with
 Kalman learning and learning by doing, solving the model by
 \code{\link[=roy_dynamic_solve]{roy_dynamic_solve()}}. The cost of AI use is \code{cost[1] + cost[2] * x} with
 \code{x ~ N(0, 1)} a time-invariant worker covariate.
 }
 \examples{
 set.seed(1)
-p <- roy_dynamic_sim(200, T = 5)
+p <- roy_dynamic_sim(200, n_periods = 5)
 head(p)
 tapply(p$s, p$t, mean)   # adoption rate by period
 }

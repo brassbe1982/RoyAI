@@ -1,7 +1,7 @@
 Package: RoyAI
 Type: Package
 Title: Generalized Roy Models of Human-AI Complementarity and Endogenous Selection
-Version: 0.3.0
+Version: 0.3.1
 Authors@R: c(
     person("Ibrahim", "Niankara", email = "Ibrahim.niankara@aau.ac.ae",
            role = c("aut", "cre")),

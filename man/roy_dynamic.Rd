@@ -66,7 +66,7 @@ stage-2 standard errors are conditional on stage 1.
 }
 \examples{
 set.seed(2)
-p <- roy_dynamic_sim(400, T = 6)
+p <- roy_dynamic_sim(400, n_periods = 6)
 fit <- roy_dynamic(p, cost = ~ x, method = "ccp")
 fit
 }

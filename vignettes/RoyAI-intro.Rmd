@@ -185,7 +185,7 @@ probabilities (`"ccp"`) or nested fixed point (`"nfxp"`).
 
 ```{r}
 set.seed(11)
-pE <- roy_dynamic_sim(500, T = 6, psi = 0.05)
+pE <- roy_dynamic_sim(500, n_periods = 6, psi = 0.05)
 fitE <- roy_dynamic(pE, cost = ~ x, method = "ccp")
 fitE
 roy_dynamic_effects(fitE)[, c("t", "share_ai", "ATT", "ATU", "option_value_adopters")]
@@ -206,8 +206,9 @@ mc <- roy_mc(function() roy_sim_A(1000),
 mc
 ```
 
-Use `R = 500` or more in research work; `inst/montecarlo-core/mc_core.R`
-contains the full design.
+Use `R = 500` or more in research work; the full design is in
+[`inst/montecarlo-core/mc_core.R`](https://github.com/brassbe1982/RoyAI/blob/main/inst/montecarlo-core/mc_core.R)
+in the GitHub repository.
 
 ## 7. Applied data: PIAAC Cycle 2 and O*NET
 
