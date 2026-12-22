@@ -181,7 +181,7 @@ copula_logdens <- function(u, v, cp) {
 #' @param score_tol largest absolute score accepted at a regular maximum
 #' @param control passed to [stats::optim()]
 #' @return object of class `"roy_continuous"`
-#' @references Niankara, I. et al. (2025) <doi:10.1109/GCET68529.2025.11450624>.
+#' @references Niankara, I. et al. (2025) \doi{10.1109/GCET68529.2025.11450624}.
 #' @examples
 #' set.seed(1)
 #' d <- roy_continuous_sim(800, tau = 0.4)

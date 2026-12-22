@@ -77,5 +77,5 @@ fit
 roy_continuous_effects(fit, a = 0.5, se = FALSE)
 }
 \references{
-Niankara, I. et al. (2025) \url{doi:10.1109/GCET68529.2025.11450624}.
+Niankara, I. et al. (2025) \doi{10.1109/GCET68529.2025.11450624}.
 }
