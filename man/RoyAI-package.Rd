@@ -12,6 +12,7 @@ Estimation, simulation and diagnostics for generalized Roy (1951) \doi{10.1093/o
 Useful links:
 \itemize{
   \item \url{https://github.com/brassbe1982/RoyAI}
+  \item \url{https://brassbe1982.github.io/RoyAI/}
   \item Report bugs at \url{https://github.com/brassbe1982/RoyAI/issues}
 }
 

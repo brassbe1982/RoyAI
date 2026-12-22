@@ -1,0 +1,77 @@
+---
+title: "Treatment effects: ATE, ATT, ATU, MTE and LATE"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2, dpi = 120)
+```
+
+Who gains from working with AI, and are they the ones who adopt it? This guide
+reads the answers off a fitted Roy model and compares them with a known truth.
+
+```{r}
+library(RoyAI)
+beta <- list(c(0.5, 0.3), c(1, 0.5)); gamma <- c(0.2, 0.3, 0.8, 0.6)
+sigma <- c(0.8, 1); tau <- c(-0.3, 0.4)
+set.seed(4)
+d <- roy_copula_sim(3000, beta, gamma, sigma, tau, family = "gaussian")
+fit <- roy_copula_fit(y ~ x1, s ~ x1 + z1 + z2, d, family = "gaussian")
+```
+
+## Average effects
+
+```{r}
+roy_te(fit)
+```
+
+The population values at the true parameters:
+
+```{r}
+set.seed(5)
+cov <- data.frame(x1 = rnorm(20000), z1 = rnorm(20000), z2 = rbinom(20000, 1, 0.5))
+truth <- roy_te_truth(beta, gamma, sigma, tau, "gaussian",
+                      covariates = cov, instrument = "z2")
+truth
+```
+
+Adopters gain more than non-adopters would (ATT above ATU). That is sorting on
+gains, and it comes from $\tau_1 > 0$ and
+$\tau_0 < 0$ in this design. The raw gap between adopters and non-adopters mixes the effect with selection:
+
+```{r}
+with(d, mean(y[s == 1]) - mean(y[s == 0]))
+```
+
+## The marginal treatment effect
+
+`roy_mte()` gives the effect for workers at each level $u$ of unobserved
+resistance to AI adoption. A declining curve means that the most willing
+adopters gain most.
+
+```{r mte, fig.alt = "Marginal treatment effect falling as resistance to adoption rises, with a 95 percent band."}
+m <- roy_mte(fit)
+plot(m$u, m$mte, type = "n", ylim = range(m$lower, m$upper),
+     xlab = "Unobserved resistance to adoption (u)", ylab = "MTE")
+polygon(c(m$u, rev(m$u)), c(m$lower, rev(m$upper)), col = "#EEF2F8", border = NA)
+lines(m$u, m$mte, lwd = 2, col = "#1F2F4D")
+abline(h = 0, lty = 3)
+```
+
+## A local effect for an instrument
+
+`roy_late()` averages the gain over the workers who adopt because `z2` moves
+from 0 to 1.
+
+```{r}
+roy_late(fit, "z2", data = d)
+truth
+```
+
+## Before you report an effect
+
+- The estimates lean on the exclusion restriction. Without a variable that
+  moves adoption and not earnings, only the functional form identifies them.
+- The MTE at values of $u$ outside the range of the fitted propensities is an
+  extrapolation.
+- For a Model A or B fit from `roy()`, use `roy_effects()` and
+  `roy_diagnostics()`.

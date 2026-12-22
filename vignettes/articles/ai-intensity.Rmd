@@ -1,0 +1,59 @@
+---
+title: "AI-use intensity as a dose (Model D)"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2, dpi = 120)
+```
+
+Model D treats AI use as a matter of degree. Intensity `a` lies in $[0, 1)$: it
+is exactly zero for non-users and positive for users, and the outcome depends
+on it through a dose-response curve.
+
+```{r}
+library(RoyAI)
+set.seed(1)
+d <- roy_continuous_sim(1500, tau = 0.4)
+c(non_users = mean(d$a == 0), mean_intensity_users = mean(d$a[d$a > 0]))
+```
+
+In this design the true dose part is $0.8a - 0.4a^2$, so returns diminish.
+
+## Fit
+
+```{r}
+fit <- roy_continuous(y ~ x1, a ~ x1 + z1 + z2, data = d, family = "gaussian")
+fit
+```
+
+The dose defaults to a quadratic and can be changed with
+`dose = ~ a + I(a^2) + I(a^3)`. The scale of the outcome error may also depend
+on `a`.
+
+## Dose-response
+
+```{r dose, fig.alt = "Estimated and true average dose-response curves with a 95 percent band."}
+eff <- roy_continuous_effects(fit)
+dr <- subset(eff, estimand == "dose_response")
+set.seed(2)
+cov <- data.frame(x1 = rnorm(5000), z1 = rnorm(5000), z2 = rbinom(5000, 1, 0.5))
+tr <- subset(roy_continuous_truth(tau = 0.4, covariates = cov), estimand == "dose_response")
+lo <- dr$estimate - 1.96 * dr$se; hi <- dr$estimate + 1.96 * dr$se
+plot(dr$a, dr$estimate, type = "n", ylim = range(lo, hi, tr$truth),
+     xlab = "AI-use intensity (a)", ylab = "Average outcome")
+polygon(c(dr$a, rev(dr$a)), c(lo, rev(hi)), col = "#EEF2F8", border = NA)
+lines(dr$a, dr$estimate, lwd = 2, col = "#1F2F4D")
+lines(tr$a, tr$truth, lwd = 2, lty = 2, col = "#E0862B")
+legend("topleft", c("estimate", "truth"), lwd = 2, lty = 1:2,
+       col = c("#1F2F4D", "#E0862B"), bty = "n")
+```
+
+## Effects at a given intensity
+
+```{r}
+subset(eff, estimand != "dose_response")
+```
+
+- `TT` is the effect of 0.1 more intensity for workers now at `a`.
+- `ATE` is the same increase averaged over all workers.
+- `TUT` is the effect of moving current non-users from 0 to `a`.

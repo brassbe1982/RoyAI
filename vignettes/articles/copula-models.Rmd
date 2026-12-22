@@ -1,0 +1,74 @@
+---
+title: "Copula dependence and family choice (Model C)"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2, dpi = 120)
+```
+
+Model A assumes that the selection error and the outcome errors are jointly
+normal. Model C keeps the same equations and replaces that assumption with a
+copula, so selection can be stronger in one tail than in the other.
+
+Dependence is reported as Kendall's $\tau$ for every family, one value per
+regime: `tau0` for human-only work and `tau1` for AI-assisted work.
+
+## Simulate an economy with known truth
+
+```{r}
+library(RoyAI)
+set.seed(2)
+d <- roy_copula_sim(1500,
+  beta  = list(c(0.5, 0.3), c(1, 0.5)),   # outcome equations, regimes 0 and 1
+  gamma = c(0.2, 0.3, 0.8, 0.6),          # selection on (1, x1, z1, z2)
+  sigma = c(0.8, 1),
+  tau   = c(-0.4, 0.5),
+  family = "clayton")
+table(d$s)
+```
+
+`z1` and `z2` shift adoption and do not enter earnings. They are the exclusion
+restrictions.
+
+## Fit one family
+
+```{r}
+fit <- roy_copula_fit(y ~ x1, s ~ x1 + z1 + z2, d, family = "clayton")
+fit
+coef(fit)[c("tau0", "tau1")]
+```
+
+## Compare families
+
+`roy_copula_select()` fits each family and ranks them by information criteria.
+
+```{r}
+sel <- roy_copula_select(y ~ x1, s ~ x1 + z1 + z2, d,
+                         families = c("gaussian", "clayton", "gumbel", "frank"))
+sel$table
+```
+
+A ranking says which family fits best among those tried. It does not show that
+the best one is right, so report the treatment effects under each family too:
+
+```{r}
+do.call(rbind, lapply(names(sel$fits), function(f)
+  cbind(family = f, roy_te(sel$fits[[f]], se = FALSE))))
+```
+
+## Why the fit starts several times
+
+A copula likelihood can have two maxima that differ in the sign of $\tau$, and
+it can spike as $|\tau|$ approaches 1. For non-Gaussian families the package
+therefore maximises from several starting points and keeps the best *regular*
+maximum: positive definite Hessian, small score, and $|\tau|$ at most 0.98.
+The runs are stored with the fit. `regular` is `NA` for a run that was not
+checked, because one with at least as high a likelihood had already passed.
+
+```{r}
+fit$multistart
+```
+
+## Next
+
+The guide to [treatment effects](treatment-effects.html) turns this fit into ATE, ATT, ATU, MTE and LATE.

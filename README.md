@@ -15,6 +15,8 @@ Generalized Roy models of human-AI complementarity and endogenous selection, in 
 | data | `piaac_onet_prep()`, `onet_to_isco2()`, `piaac_varmap()` (stub, see VERIFY notes) |
 | plug-ins | `roy_register_dependence()`, `roy_register_method()`; see `PLUGIN_CONTRACT.md` |
 
+Documentation: <https://brassbe1982.github.io/RoyAI/>.
+
 The interactive Shiny platform built on this package is at [brassbe1982/RoyAIapp](https://github.com/brassbe1982/RoyAIapp).
 
 ## Install (RStudio / Positron)
@@ -54,6 +56,10 @@ roy_dynamic_effects(fitE)
 Monte Carlo checks of both models: `inst/montecarlo-DE/` (README there).
 
 See `vignette("RoyAI-intro")`.
+
+## Course
+
+[Generalized Roy Models of Human-AI Complementarity in R](https://brassbe1982.github.io/royai-course/) teaches Models A to E over 14 weeks, in English and French.
 
 ## Reference publication
 

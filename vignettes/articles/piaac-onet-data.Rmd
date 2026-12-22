@@ -1,0 +1,65 @@
+---
+title: "Preparing PIAAC and O*NET data"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2, dpi = 120)
+```
+
+RoyAI includes tools that link the OECD Survey of Adult Skills (PIAAC, Cycle 2)
+to occupation-level measures of AI exposure. This guide runs the pipeline on
+**synthetic** data made by `piaac_example()`. The numbers below say nothing
+about any country.
+
+```{r}
+library(RoyAI)
+ex <- piaac_example(3000)
+dim(ex$piaac)
+head(ex$exposure)
+```
+
+## Build the analysis file
+
+```{r}
+d <- piaac_onet_prep(ex$piaac, ex$exposure)
+str(d[, c("country", "log_wage", "skill_num", "ict_work", "ai_exposure", "d", "s")])
+attr(d, "notes")
+```
+
+## Know what the adoption variable measures
+
+The package treats PIAAC Cycle 2 as having no direct question on AI use, so
+adoption is a **proxy**: a worker in an AI-exposed occupation who also uses ICT
+heavily at work. It measures AI-ready work, not observed AI use. If your data
+have a direct item, pass your own rule:
+
+```{r}
+own <- piaac_onet_prep(ex$piaac, ex$exposure,
+  adoption = function(df) as.integer(df$ict_work > median(df$ict_work, na.rm = TRUE)))
+table(own$d)
+```
+
+## Use the real files
+
+Downloading the public-use files means accepting the OECD terms of use.
+
+```{r, eval = FALSE}
+download_piaac_puf(c("CHL", "ITA"), dest = "data")
+piaac <- read_piaac_puf("data", countries = c("CHL", "ITA"))
+```
+
+Exposure measures come from their own sources:
+
+| Step | Function | Source |
+|---|---|---|
+| Complementarity score | `onet_complementarity()` | O*NET work context and job zones |
+| Combine measures by SOC code | `onet_exposure_soc()` | Felten, Raj and Seamans; Eloundou et al. |
+| Move from SOC to ISCO-08 | `onet_to_isco2()` | Crosswalk included in the package |
+
+## Before you report results
+
+- Repeat the analysis over all ten plausible values (`pv = 1` to `10`) and
+  combine them with Rubin's rules.
+- Rerun it with the second exposure measure, `exposure_col = "gpt_beta"`.
+- Look for a defensible exclusion restriction, and read `roy_diagnostics()`
+  before `roy_effects()`.

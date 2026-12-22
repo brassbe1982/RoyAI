@@ -1,0 +1,56 @@
+url: https://brassbe1982.github.io/RoyAI/
+template:
+  bootstrap: 5
+home:
+  links:
+  - text: Course website (14 weeks, labs in R)
+    href: https://brassbe1982.github.io/royai-course/
+  - text: RoyAIapp, the Shiny platform
+    href: https://github.com/brassbe1982/RoyAIapp
+navbar:
+  structure:
+    left: [intro, reference, articles, news, course]
+  components:
+    intro:
+      text: Get started
+      href: articles/RoyAI-intro.html
+    course:
+      text: Course
+      href: https://brassbe1982.github.io/royai-course/
+articles:
+- title: Get started
+  contents:
+  - RoyAI-intro
+- title: Guides
+  contents:
+  - articles/treatment-effects
+  - articles/three-arrangements
+  - articles/copula-models
+  - articles/ai-intensity
+  - articles/dynamic-learning
+  - articles/piaac-onet-data
+reference:
+- title: Fit a Roy model (Models A and B)
+  desc: Binary AI adoption, and three production arrangements.
+  contents: [roy, roy_spec, roy_twostep, roy_select, roy_imr, roy_propensity, roy_fit_methods]
+- title: Effects and counterfactuals (Models A and B)
+  contents: [roy_effects, roy_potential]
+- title: Diagnostics and model comparison
+  contents: [roy_diagnostics, roy_lrtest, roy_ic]
+- title: Copula Roy model (Model C)
+  contents: [roy_copula_fit, roy_copula_select, roy_te, roy_mte, roy_late, roy_copula_families]
+- title: AI-use intensity (Model D)
+  contents: [roy_continuous, roy_continuous_effects, roy_continuous_methods]
+- title: Dynamic learning (Model E)
+  contents: [roy_dynamic, roy_dynamic_effects, roy_dynamic_solve, roy_dynamic_methods]
+- title: Simulators with known truth
+  contents: [roy_sim_classical, roy_sim_A, roy_sim_B, roy_copula_sim, roy_te_truth, roy_continuous_sim, roy_continuous_truth, roy_dynamic_sim, roy_mc]
+- title: PIAAC and O*NET data
+  contents: [piaac_example, piaac_onet_prep, piaac_varmap, piaac_analysis_countries, download_piaac_puf, read_piaac_puf, onet_exposure_soc, onet_complementarity, onet_to_isco2, isco_soc_crosswalk, read_soc_2010_2018, soc18_to_soc10]
+- title: Copula functions
+  contents: [copula_par, copula_hfunc, copula_hfunc2, copula_logdens, copula_cond_mean]
+- title: Extending RoyAI
+  desc: Register your own dependence families and estimators.
+  contents: [roy_dependence, roy_register_dependence, roy_dep_gaussian, roy_dep_independence, roy_copula_dependence, roy_copula_register, roy_register_method]
+- title: Package
+  contents: [RoyAI-package]

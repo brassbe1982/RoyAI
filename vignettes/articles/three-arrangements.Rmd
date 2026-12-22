@@ -1,0 +1,74 @@
+---
+title: "Three production arrangements (Model B)"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2, dpi = 120)
+```
+
+Work is not only done with or without AI. Model B has three arrangements:
+human-only (0), AI-augmented (1) and AI-dominant (2), each with its own outcome
+equation.
+
+```{r}
+library(RoyAI)
+d <- roy_sim_B(n = 5000, seed = 1)
+table(d$s)
+```
+
+`z1` shifts the cost of AI-augmented work and `z2` the cost of AI-dominant
+work. Each alternative needs a variable of its own that stays out of the
+outcome equations.
+
+## Fit
+
+`roy()` recognises the three-level choice. It fits a multinomial logit and then
+one corrected regression per arrangement.
+
+```{r}
+fit <- roy(y ~ x1 + x2, s ~ x1 + x2 + z1 + z2, data = d)
+fit
+```
+
+## Effects between arrangements
+
+```{r}
+eff <- roy_effects(fit)
+eff
+```
+
+The simulation keeps all three potential outcomes, so the population contrasts
+can be checked. Compare the gaps with the standard errors above: at this sample size
+the estimates are noisy.
+
+```{r}
+with(d, c("1 vs 0" = mean(y1 - y0), "2 vs 0" = mean(y2 - y0), "2 vs 1" = mean(y2 - y1)))
+```
+
+## Counterfactual means
+
+What would AI-augmented workers have earned in human-only work? Counterfactual
+means need many observations, so this block refits the model on a larger sample.
+
+```{r}
+big <- roy_sim_B(n = 40000, seed = 1)
+fit_big <- roy(y ~ x1 + x2, s ~ x1 + x2 + z1 + z2, data = big)
+i <- big$s == 1
+c(estimate = mean(roy_potential(fit_big, regime = 0, given = 1)[i]),
+  truth    = mean(big$y0[i]))
+```
+
+## Diagnostics
+
+```{r}
+roy_diagnostics(fit)
+```
+
+The correction terms are functions of the same three probabilities, so they are
+often close to collinear. The diagnostics report the condition numbers. Read
+the pairwise effects with their standard errors, and give less weight to a
+single correction coefficient.
+
+The default correction is Dubin and McFadden's in the form of Bourguignon,
+Fournier and Gurgand (2007). With `correction = "lee"` only the own-arrangement
+means are identified, and counterfactual means are returned as `NA`.

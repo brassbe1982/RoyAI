@@ -11,3 +11,7 @@
 ^cran-comments\.md$
 ^tests/testthat/_problems$
 ^CRAN-SUBMISSION$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^vignettes/articles$

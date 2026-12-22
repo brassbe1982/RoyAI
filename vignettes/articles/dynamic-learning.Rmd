@@ -1,0 +1,53 @@
+---
+title: "Learning to work with AI (Model E)"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2, dpi = 120)
+```
+
+In Model E workers do not know how well they work with AI. They learn it from
+their own AI earnings, and they get better by doing. Trying AI therefore has
+value beyond this period's pay.
+
+```{r}
+library(RoyAI)
+set.seed(2)
+p <- roy_dynamic_sim(600, T = 8, psi = 0.05)
+head(p)
+round(tapply(p$s, p$t, mean), 2)   # share using AI, by period
+```
+
+The data are a balanced panel in long form: a worker identifier, a period, the
+choice (0 human-only, 1 AI), earnings, and time-invariant covariates that shift
+the cost of AI use.
+
+## Estimate
+
+Two estimators are available. Conditional choice probabilities (`"ccp"`) are
+fast. The nested fixed point (`"nfxp"`) solves the model inside the likelihood
+and gives full-information standard errors.
+
+```{r}
+fit <- roy_dynamic(p, cost = ~ x, method = "ccp")
+fit
+```
+
+The simulation used `psi = 0.05` for learning by doing, `lambda = 0.1` for the
+logit scale and costs of `0.1 + 0.1 x`.
+
+The discount factor `beta` is fixed by the user (0.95 by default), because it
+is not identified jointly with the payoffs. Report results for more than one
+value.
+
+## Effects over time
+
+```{r}
+eff <- roy_dynamic_effects(fit)
+eff
+```
+
+`option_value_adopters` is the share of adopters whose expected net gain in the
+current period is negative. They use AI for what it teaches them. The last
+columns compare the fitted forward-looking model with a myopic worker at the
+same states.

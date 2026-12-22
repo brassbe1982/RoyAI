@@ -28,7 +28,7 @@ Description: Estimation, simulation and diagnostics for generalized Roy (1951)
     families, so copula families and treatment-effect modules can be
     registered by extension code. The framework builds on Niankara et al.
     (2025) <doi:10.1109/GCET68529.2025.11450624>.
-URL: https://github.com/brassbe1982/RoyAI
+URL: https://github.com/brassbe1982/RoyAI, https://brassbe1982.github.io/RoyAI/
 BugReports: https://github.com/brassbe1982/RoyAI/issues
 License: MIT + file LICENSE
 Encoding: UTF-8
