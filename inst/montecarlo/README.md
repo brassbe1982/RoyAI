@@ -1,5 +1,8 @@
 # Model C Monte Carlo (Paper 1, Section 7)
 
+The scripts named here are in the GitHub repository only, not in the installed
+package: <https://github.com/brassbe1982/RoyAI/tree/main/inst/montecarlo>.
+
 Run: `Rscript mc_copula.R <main_n2000|main_n500|misspec|weakiv|j3|main_large> [cores]` or `./run_all.sh`.
 Each cell is checkpointed to `results/raw/<cell>.rds`; reruns skip finished cells.
 Summarise: `Rscript mc_tables.R` -> `results/tables/` (CSV + LaTeX) and `results/figures/`.

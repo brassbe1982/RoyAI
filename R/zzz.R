@@ -20,7 +20,11 @@
 #' Character vector of the dependence families implemented in `roy_copula`
 #' (registered for [roy()] at load time by `roy_copula_register()`).
 #' @name roy_copula_families
-#' @format A character vector.
+#' @format A character vector of length 5.
+#' @return `roy_copula_families` is an object, not a function: a character
+#'   vector of length 5 with the names of the copula families (`"gaussian"`,
+#'   `"t"`, `"clayton"`, `"gumbel"`, `"frank"`). Each name is a valid value of the
+#'   `family` argument of [roy_copula_fit()].
 #' @examples
 #' roy_copula_families
 NULL

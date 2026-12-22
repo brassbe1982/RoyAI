@@ -1,6 +1,6 @@
 test_that("Model E solver: value increases in beliefs and dv is monotone", {
   par <- list(sd_k = 0.25, sigma_e = 0.3, psi = 0.05, lambda = 0.1)
-  sol <- roy_dynamic_solve(par, T = 5)
+  sol <- roy_dynamic_solve(par, n_periods = 5)
   expect_true(all(diff(sol$dv[1, 1, ]) > 0))
   expect_true(all(diff(sol$Vbar[1, 1, ]) >= -1e-10))
   # in the last period the decision is myopic
@@ -12,7 +12,7 @@ test_that("Model E solver: value increases in beliefs and dv is monotone", {
 
 test_that("Kalman beliefs match the closed-form posterior when psi = 0", {
   set.seed(1)
-  p <- roy_dynamic_sim(300, T = 4, psi = 0)
+  p <- roy_dynamic_sim(300, n_periods = 4, psi = 0)
   last <- p[p$t == 4, ]
   par <- list(mu0 = 1, mu_k = 0, sd_k = 0.25, sigma_e = 0.3, psi = 0)
   S <- matrix(p$s, 300, 4, byrow = TRUE); Y <- matrix(p$y, 300, 4, byrow = TRUE)
@@ -25,7 +25,7 @@ test_that("Kalman beliefs match the closed-form posterior when psi = 0", {
 
 test_that("Model E CCP and NFXP recover the structural parameters", {
   set.seed(3)
-  p <- roy_dynamic_sim(800, T = 8)
+  p <- roy_dynamic_sim(800, n_periods = 8)
   f1 <- roy_dynamic(p, cost = ~ x, method = "ccp")
   b <- coef(f1)
   expect_lt(abs(b[["psi"]] - 0.05), 0.01)
@@ -43,6 +43,6 @@ test_that("Model E CCP and NFXP recover the structural parameters", {
 })
 
 test_that("Model E rejects unbalanced panels", {
-  p <- roy_dynamic_sim(20, T = 3)
+  p <- roy_dynamic_sim(20, n_periods = 3)
   expect_error(roy_dynamic(p[-1, ]), "balanced")
 })

@@ -1,5 +1,8 @@
 # Monte Carlo checks for Model D and Model E
 
+The scripts named here are in the GitHub repository only, not in the installed
+package: <https://github.com/brassbe1982/RoyAI/tree/main/inst/montecarlo-DE>.
+
 Run from this folder (needs RoyAI >= 0.2.0 installed):
 
 ```
@@ -27,7 +30,7 @@ covariate draws.
 
 ## Model E (`roy_dynamic()`)
 
-DGP `roy_dynamic_sim(N = 1000, T = 10)`: mu0 = 1, sigma0 = 0.3, kappa_1 ~ N(0, 0.25^2),
+DGP `roy_dynamic_sim(N = 1000, n_periods = 10)`: mu0 = 1, sigma0 = 0.3, kappa_1 ~ N(0, 0.25^2),
 sigma_e = 0.3, cost = 0.1 + 0.1 x, lambda = 0.1, beta = 0.95 (fixed), psi in {0, 0.1}.
 100 replications per psi. Estimators: CCP (Hotz-Miller with the human-only path) and
 NFXP (full-information ML). Static comparison on the period-10 cross-section: the naive

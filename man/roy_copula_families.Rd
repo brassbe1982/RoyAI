@@ -4,7 +4,13 @@
 \alias{roy_copula_families}
 \title{Copula families shipped with roy_copula}
 \format{
-A character vector.
+A character vector of length 5.
+}
+\value{
+\code{roy_copula_families} is an object, not a function: a character
+vector of length 5 with the names of the copula families (\code{"gaussian"},
+\code{"t"}, \code{"clayton"}, \code{"gumbel"}, \code{"frank"}). Each name is a valid value of the
+\code{family} argument of \code{\link[=roy_copula_fit]{roy_copula_fit()}}.
 }
 \description{
 Character vector of the dependence families implemented in \code{roy_copula}

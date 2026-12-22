@@ -16,8 +16,7 @@ Data frame with \code{soc2010} and \code{soc2018}.
 Read the BLS SOC 2010 to 2018 crosswalk
 }
 \examples{
-\dontrun{
-# needs soc_2010_to_2018_crosswalk.xlsx from the U.S. Bureau of Labor Statistics
-xw <- read_soc_2010_2018("soc_2010_to_2018_crosswalk.xlsx")
-}
+# a small file with the layout of the BLS workbook (three illustrative rows)
+f <- system.file("extdata", "soc_crosswalk_example.xlsx", package = "RoyAI")
+if (requireNamespace("readxl", quietly = TRUE)) read_soc_2010_2018(f)
 }

@@ -39,9 +39,9 @@ deviation, RMSE, mean estimated standard error and coverage of nominal
 \code{level} Wald intervals for every parameter present in \code{truth}.
 }
 \examples{
-\donttest{
-mc <- roy_mc(function() roy_sim_A(1000),
-             function(d) roy(y ~ x1 + x2, d ~ x1 + x2 + z, data = d), R = 20)
+# few replications of the fast two-step estimator; use R = 500 or more in research
+mc <- roy_mc(function() roy_sim_A(500),
+             function(d) roy(y ~ x1 + x2, d ~ x1 + x2 + z, data = d, method = "twostep"),
+             R = 10, seed = 1)
 mc
-}
 }

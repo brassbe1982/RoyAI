@@ -48,7 +48,7 @@ d <- roy_continuous_sim(2000, tau = 0.4)
 fitD <- roy_continuous(y ~ x1, a ~ x1 + z1 + z2, data = d, family = "frank")
 roy_continuous_effects(fitD)
 
-p <- roy_dynamic_sim(1000, T = 10, psi = 0.05)
+p <- roy_dynamic_sim(1000, n_periods = 10, psi = 0.05)
 fitE <- roy_dynamic(p, cost = ~ x, method = "nfxp")   # or "ccp"
 roy_dynamic_effects(fitE)
 ```
