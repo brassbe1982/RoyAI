@@ -103,7 +103,9 @@ and the best *regular* maximum is kept (positive definite Hessian, max
 
 ## References
 
-Niankara, I. et al. (2025) <doi:10.1109/GCET68529.2025.11450624>.
+Niankara, I. et al. (2025)
+[doi:10.1109/GCET68529.2025.11450624](https://doi.org/10.1109/GCET68529.2025.11450624)
+.
 
 ## Examples
 

@@ -68,7 +68,7 @@ fit <- roy(y ~ x1 + x2, d ~ x1 + x2 + z, data = dat)
 roy_diagnostics(fit)
 #> RoyAI diagnostics
 #> =================
-#> Convergence: TRUE | max |score| = 5.37e-07 | min Hessian eigenvalue = 39.1 | condition = 43.3
+#> Convergence: TRUE | max |score| = 1.46e-06 | min Hessian eigenvalue = 39.1 | condition = 43.3
 #> No selection on unobservables (H0: rho0, rho1 = 0): Wald = 22.32, df = 2, p = 1.42e-05
 #> Kendall's tau (U0,UD), (U1,UD): -0.214, 0.207 
 #> Exclusion restrictions (z): LR = 410.0, df = 1, p = 3.74e-91

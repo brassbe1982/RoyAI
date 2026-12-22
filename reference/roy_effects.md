@@ -34,7 +34,7 @@ dat <- roy_sim_A(n = 1500, seed = 1)
 fit <- roy(y ~ x1 + x2, d ~ x1 + x2 + z, data = dat)
 roy_effects(fit)
 #>              contrast         population   estimate        se
-#> 1 ai_adopter vs no_ai          all (ATE) 0.54361775 0.1176464
+#> 1 ai_adopter vs no_ai          all (ATE) 0.54361774 0.1176464
 #> 2 ai_adopter vs no_ai non-adopters (ATU) 0.09430907 0.1749609
-#> 3 ai_adopter vs no_ai     adopters (ATT) 1.05032654 0.1337665
+#> 3 ai_adopter vs no_ai     adopters (ATT) 1.05032653 0.1337665
 ```
