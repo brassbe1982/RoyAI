@@ -1,6 +1,6 @@
 # Project root holding RoyAI-data/ and the paper folders; set ROYAI_ROOT or run from that root.
 ROYAI_ROOT <- Sys.getenv("ROYAI_ROOT", ".")
-# Paper 2 (applied): who gains from AI-ready work? PIAAC Cycle 2, AI-exposed occupations.
+# Worker-level analysis of AI-ready work. PIAAC Cycle 2, AI-exposed occupations.
 # Selection-on-observables bounds, heterogeneity by human capital, worker-level three-arrangement
 # effects (multinomial AIPW) and a local-IV MTE with calibrated exclusion. Needs prep2.R + d_all.rds.
 source("./prep2.R")

@@ -1,6 +1,6 @@
 # Project root holding RoyAI-data/ and the paper folders; set ROYAI_ROOT or run from that root.
 ROYAI_ROOT <- Sys.getenv("ROYAI_ROOT", ".")
-# Paper 3 (distributional): AI-ready work and the wage distribution. PIAAC Cycle 2, six countries,
+# Distributional analysis of AI-ready work. PIAAC Cycle 2, six countries,
 # all wage earners (AI-ready work is possible only in AI-exposed occupations).
 # Counterfactual wage distributions under selection on observables with two polar assumptions on the
 # dependence between potential-outcome residuals (rank invariance vs independence), a Shapley
@@ -17,7 +17,7 @@ ineq <- function(y) { q <- quantile(y, c(.1, .5, .9)); c(var = var(y), gini = gi
 frame_all <- function(pv = 1) { d <- d0; d$skill_lit <- d[[paste0("lit", pv)]]
   d <- d[!is.na(d$ict_home) & !is.na(d$skill_lit) & !is.na(d$ind), ]
   d$d <- ifelse(d$exposed == 1, d$ict_top, 0L)
-  ok <- levels(prep_main(pv)$occ2)                    # exposed occupations with common support (as in Paper 2)
+  ok <- levels(prep_main(pv)$occ2)                    # exposed occupations with common support (as in paper2.R)
   d <- d[d$exposed == 0 | d$occ2 %in% ok, ]; d$occ2 <- droplevels(d$occ2); d }
 core <- function(da, mean_gain = NULL, resid = c("rank","indep"), sigma = Inf, expand = 0.20) {
   resid <- match.arg(resid)

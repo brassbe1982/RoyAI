@@ -1,6 +1,6 @@
 # Project root holding RoyAI-data/ and the paper folders; set ROYAI_ROOT or run from that root.
 ROYAI_ROOT <- Sys.getenv("ROYAI_ROOT", ".")
-# Tables and figures for Paper 2 from paper2_results.rds
+# Tables and figures from paper2_results.rds
 P <- file.path(ROYAI_ROOT, "RoyAI-paper2-submission/manuscript_source")
 r <- readRDS(file.path(ROYAI_ROOT, "RoyAI-data/results/paper2/paper2_results.rds"))
 f3 <- function(x, k = 3) ifelse(is.na(x), "", formatC(x, format = "f", digits = k))

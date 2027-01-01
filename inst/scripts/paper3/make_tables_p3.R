@@ -1,6 +1,6 @@
 # Project root holding RoyAI-data/ and the paper folders; set ROYAI_ROOT or run from that root.
 ROYAI_ROOT <- Sys.getenv("ROYAI_ROOT", ".")
-# Tables and figures for Paper 3 from paper3_results.rds
+# Tables and figures from paper3_results.rds
 P <- file.path(ROYAI_ROOT, "RoyAI-paper3-submission/manuscript_source")
 r <- readRDS(file.path(ROYAI_ROOT, "RoyAI-data/results/paper3/paper3_results.rds"))
 f3 <- function(x, k = 3) formatC(x, format = "f", digits = k)
@@ -33,7 +33,7 @@ w("tab_shapley.tex", c("\\begin{table}[t]\\centering\\caption{Contribution of AI
  sprintf("Memo: $\\mathrm{Var}(\\ln Y)$ observed & %s & & \\\\", f3(c1$tab["observed","var"], 4)),
  sprintf("Memo: ATT used & %s & (%s, %s) & \\\\", f3(c1$att), f3(b["lo",5]), f3(b["hi",5])),
  sprintf("Memo: change in Gini & %s & (%s, %s) & \\\\", f3(c1$tab["observed","gini"] - c1$tab["no_ai","gini"], 4), f3(b["lo",9], 4), f3(b["hi",9], 4)),
- "\\bottomrule\\end{tabular}\\end{adjustbox}", "\\begin{minipage}{0.95\\textwidth}\\footnotesize\\vspace{4pt} Population: all 16,751 wage earners in the six countries; only workers in exposed occupations can be adopters. $\\ln Y^0$ is the counterfactual without AI-ready work. Individual gains are $\\hat\\Delta(X)=\\hat m_1(X)-\\hat m_0(X)$ from regime-specific regressions with job controls, under rank invariance of residuals. The three components are Shapley values over the six orderings in which the mean gain, the gain's projection on literacy, numeracy and schooling, and the remainder are switched on. Bootstrap: 99 draws clustered by country $\\times$ two-digit industry.\\end{minipage}\\end{table}"))
+ "\\bottomrule\\end{tabular}\\end{adjustbox}", paste0("\\begin{minipage}{0.95\\textwidth}\\footnotesize\\vspace{4pt} Population: all ", format(sum(readRDS(file.path(ROYAI_ROOT, "RoyAI-data/results/paper3/group_counts.rds"))), big.mark = ","), " wage earners in the six countries; only workers in exposed occupations can be adopters. $\\ln Y^0$ is the counterfactual without AI-ready work. Individual gains are $\\hat\\Delta(X)=\\hat m_1(X)-\\hat m_0(X)$ from regime-specific regressions with job controls, under rank invariance of residuals. The three components are Shapley values over the six orderings in which the mean gain, the gain's projection on literacy, numeracy and schooling, and the remainder are switched on. Bootstrap: 99 draws clustered by country $\\times$ two-digit industry.\\end{minipage}\\end{table}")))
 # T4 sensitivity grid
 cells <- r$cells; key <- sapply(cells, function(x) paste(x$cell$resid, x$cell$mg, x$cell$sigma))
 gl <- function(mg, rs, sg) cells[[which(key == paste(rs, mg, sg))]]

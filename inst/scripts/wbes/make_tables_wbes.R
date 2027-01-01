@@ -1,6 +1,6 @@
 # Project root holding RoyAI-data/ and the paper folders; set ROYAI_ROOT or run from that root.
 ROYAI_ROOT <- Sys.getenv("ROYAI_ROOT", ".")
-# Tables and figure for the WBES firm-level paper
+# Tables and figure for the WBES firm-level analysis (set NSUB as for wbes_copula.R)
 P <- file.path(ROYAI_ROOT, "RoyAI-wbes-extension/manuscript_source")
 r <- readRDS(file.path(ROYAI_ROOT, "RoyAI-data/results/wbes/wbes_results.rds"))
 f3 <- function(x, k = 3) ifelse(is.na(x), "", formatC(x, format = "f", digits = k))
@@ -53,5 +53,5 @@ if (length(fs)) { cc <- do.call(rbind, lapply(fs, function(f) { x <- readRDS(f);
    "Outcome & Copula & $\\delta$ & AIC & ATE & ATT & ATU & $\\tau_0$ & $\\tau_1$",
    sprintf("%s & %s & %s & %s & %s %s & %s %s & %s %s & %s & %s\\\\", c(lp = "Productivity", lw = "Wage")[cc$y], tools::toTitleCase(cc$f), f3(cc$dl, 2), format(round(cc$aic), big.mark = ","),
      f3(cc$ate), se(cc$ate_se), f3(cc$att), se(cc$att_se), f3(cc$atu), se(cc$atu_se), f3(cc$tau0, 2), f3(cc$tau1, 2)),
-   "Full-information maximum likelihood of the binary copula switching model (\\texttt{RoyAI} R package, multistart), random subsample of 20,000 firms with a valid instrument. Selection equation: extended controls and the peer website share; outcome equations: extended controls. $\\delta$: direct effect of the peer share subtracted from the outcome. $\\tau_s$: Kendall's tau between the outcome error in regime $s$ and the selection error ($\\tau_1>0$: firms with higher productivity in the website regime are more likely to adopt). AIC comparable within outcome and $\\delta$.")) }
+   paste0("Full-information maximum likelihood of the binary copula switching model (\\texttt{RoyAI} R package, multistart), random subsample of ", format(as.integer(Sys.getenv("NSUB")), big.mark = ","), " firms with a valid instrument. Selection equation: extended controls and the peer website share; outcome equations: extended controls. $\\delta$: direct effect of the peer share subtracted from the outcome. $\\tau_s$: Kendall's tau between the outcome error in regime $s$ and the selection error ($\\tau_1>0$: firms with higher productivity in the website regime are more likely to adopt). AIC comparable within outcome and $\\delta$."))) }
 cat("ok\n")
