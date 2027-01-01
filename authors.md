@@ -21,8 +21,7 @@ Heterogeneity.” In *2025 Global Congress on Emerging Technologies
 [doi:10.1109/GCET68529.2025.11450624](https://doi.org/10.1109/GCET68529.2025.11450624).
 Conference held 2-5 December 2025; added to IEEE Xplore 30 March 2026.
 Open version:
-https://brassbe1982-bdlweb.share.connect.posit.cloud/research/ai-graduate-labor-demand-agentic.html,
-<https://ieeexplore.ieee.org/document/11450624>.
+https://brassbe1982-bdlweb.share.connect.posit.cloud/research/ai-graduate-labor-demand-agentic.html.
 
     @InProceedings{Niankara2025GCET,
       title = {The Impact of Artificial Intelligence on Fresh Graduate Labor Demand: A Theoretical and Empirical Analysis with Industry and Firm Heterogeneity},
@@ -32,7 +31,6 @@ https://brassbe1982-bdlweb.share.connect.posit.cloud/research/ai-graduate-labor-
       publisher = {IEEE},
       year = {2025},
       doi = {10.1109/GCET68529.2025.11450624},
-      url = {https://ieeexplore.ieee.org/document/11450624},
       note = {Conference held 2-5 December 2025; added to IEEE Xplore 30 March 2026. Open version: https://brassbe1982-bdlweb.share.connect.posit.cloud/research/ai-graduate-labor-demand-agentic.html},
     }
 
