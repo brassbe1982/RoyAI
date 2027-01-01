@@ -365,11 +365,11 @@ estimates the model from a panel by conditional choice probabilities
 ``` r
 
 set.seed(11)
-pE <- roy_dynamic_sim(500, T = 6, psi = 0.05)
+pE <- roy_dynamic_sim(500, n_periods = 6, psi = 0.05)
 fitE <- roy_dynamic(pE, cost = ~ x, method = "ccp")
 fitE
 #> Model E: dynamic Roy model with learning (CCP)
-#> N = 500 workers, T = 6 periods, beta = 0.95 (fixed), AI share 56.8%, logLik -2071.83
+#> N = 500 workers, 6 periods, beta = 0.95 (fixed), AI share 56.8%, logLik -2071.83
 #>              mu0           sigma0             mu_k             sd_k 
 #>           1.0138           0.2951          -0.0089           0.2569 
 #>          sigma_e              psi cost:(Intercept)           cost:x 
@@ -419,8 +419,9 @@ mc
 #>             rho1   0.4  0.347 -0.053 0.091 0.103     NaN      NaN
 ```
 
-Use `R = 500` or more in research work; `inst/montecarlo-core/mc_core.R`
-contains the full design.
+Use `R = 500` or more in research work; the full design is in
+[`inst/montecarlo-core/mc_core.R`](https://github.com/brassbe1982/RoyAI/blob/main/inst/montecarlo-core/mc_core.R)
+in the GitHub repository.
 
 ## 7. Applied data: PIAAC Cycle 2 and O\*NET
 

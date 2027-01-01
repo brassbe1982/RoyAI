@@ -83,11 +83,11 @@ only through beliefs. Stage 2 estimates the cost coefficients and
 
 ``` r
 set.seed(2)
-p <- roy_dynamic_sim(400, T = 6)
+p <- roy_dynamic_sim(400, n_periods = 6)
 fit <- roy_dynamic(p, cost = ~ x, method = "ccp")
 fit
 #> Model E: dynamic Roy model with learning (CCP)
-#> N = 400 workers, T = 6 periods, beta = 0.95 (fixed), AI share 56.8%, logLik -1652.91
+#> N = 400 workers, 6 periods, beta = 0.95 (fixed), AI share 56.8%, logLik -1652.91
 #>              mu0           sigma0             mu_k             sd_k 
 #>           1.0004           0.2913           0.0488           0.2365 
 #>          sigma_e              psi cost:(Intercept)           cost:x 

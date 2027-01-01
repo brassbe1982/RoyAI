@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">RoyAI</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,17 @@
       <small>Source: <a href="https://github.com/brassbe1982/RoyAI/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.3.1" id="royai-031">RoyAI 0.3.1<a class="anchor" aria-label="anchor" href="#royai-031"></a></h2>
+<p>Changes requested in the CRAN review of 0.3.0. Estimates, likelihoods and defaults of the estimators are unchanged.</p>
+<ul><li>
+<code><a href="../reference/roy_dynamic_solve.html">roy_dynamic_solve()</a></code> and <code><a href="../reference/roy_dynamic_sim.html">roy_dynamic_sim()</a></code>: the argument <code>T</code> is now <code>n_periods</code>, and the element <code>T</code> of their results and of <code><a href="../reference/roy_dynamic.html">roy_dynamic()</a></code> fits is <code>n_periods</code> too. Code that calls <code>roy_dynamic_sim(N, T = 8)</code> must be changed to <code>roy_dynamic_sim(N, n_periods = 8)</code>.</li>
+<li>
+<code><a href="../reference/download_piaac_puf.html">download_piaac_puf()</a></code> has no default destination: <code>dest</code> must be given. A country that cannot be downloaded is skipped with a message instead of stopping with an error.</li>
+<li>No example uses <code>\dontrun{}</code>. <code><a href="../reference/read_soc_2010_2018.html">read_soc_2010_2018()</a></code> runs on a small illustrative workbook in <code>inst/extdata/</code>; <code><a href="../reference/download_piaac_puf.html">download_piaac_puf()</a></code> is in <code>\donttest{}</code> and writes to <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code>. The examples of <code><a href="../reference/roy_copula_select.html">roy_copula_select()</a></code> and <code><a href="../reference/roy_mc.html">roy_mc()</a></code> are shorter and run without <code>\donttest{}</code>.</li>
+<li>The help page of <code>roy_copula_families</code> describes its value; that of <code><a href="../reference/roy_dynamic_solve.html">roy_dynamic_solve()</a></code> describes the structure of its result in more detail.</li>
+<li>The research scripts (<code>inst/scripts/</code> and the Monte Carlo scripts) are no longer in the package tarball. They stay in the GitHub repository; the Monte Carlo summary tables are still installed.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="royai-030">RoyAI 0.3.0<a class="anchor" aria-label="anchor" href="#royai-030"></a></h2>
 <p>First release prepared for CRAN. No change to estimates, likelihoods or defaults relative to 0.2.0.</p>

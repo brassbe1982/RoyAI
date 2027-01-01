@@ -51,7 +51,7 @@ invisibly.
 
 ``` r
 set.seed(2)
-p <- roy_dynamic_sim(300, T = 5)
+p <- roy_dynamic_sim(300, n_periods = 5)
 fit <- roy_dynamic(p, cost = ~ x, method = "ccp")
 coef(fit)
 #>              mu0           sigma0             mu_k             sd_k 
@@ -62,7 +62,7 @@ coef(fit)
 #>       0.09782809 
 summary(fit)
 #> Model E: dynamic Roy model with learning (CCP)
-#> N = 300 workers, T = 5 periods, beta = 0.95 (fixed), AI share 54.5%, logLik -1146.21
+#> N = 300 workers, 5 periods, beta = 0.95 (fixed), AI share 54.5%, logLik -1146.21
 #>              mu0           sigma0             mu_k             sd_k 
 #>           1.0061           0.2979           0.0472           0.2234 
 #>          sigma_e              psi cost:(Intercept)           cost:x 

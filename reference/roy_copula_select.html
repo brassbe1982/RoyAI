@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">RoyAI</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,51 +74,49 @@
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="roy_copula_sim.html">roy_copula_sim</a></span><span class="op">(</span><span class="fl">1500</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.3</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.8</span>, <span class="fl">0.6</span><span class="op">)</span>,</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="roy_copula_sim.html">roy_copula_sim</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.3</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.8</span>, <span class="fl">0.6</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.4</span>, <span class="fl">0.5</span><span class="op">)</span>, <span class="st">"clayton"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">sel</span> <span class="op">&lt;-</span> <span class="fu">roy_copula_select</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x1</span>, <span class="va">s</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">z1</span> <span class="op">+</span> <span class="va">z2</span>, <span class="va">d</span>,</span></span>
 <span class="r-in"><span>                         families <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gaussian"</span>, <span class="st">"clayton"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">sel</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $table</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            family    logLik npar      AIC      BIC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> clayton   clayton -2504.326   12 5032.652 5096.410</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gaussian gaussian -2520.680   12 5065.360 5129.119</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> clayton   clayton -804.6360   12 1633.272 1683.847</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gaussian gaussian -814.1211   12 1652.242 1702.818</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $fits</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $fits$gaussian</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Generalized Roy model with gaussian copula dependence (Model C, ordered selection, probit)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Regimes: 2  n = 1500  logLik = -2520.6802  AIC = 5065.3603 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Regimes: 2  n = 500  logLik = -814.12114  AIC = 1652.2423 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> beta0:(Intercept)          beta0:x1 beta1:(Intercept)          beta1:x1 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            0.3639            0.3006            1.0128            0.5035 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            0.5001            0.3667            1.0824            0.5076 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gamma:(Intercept)          gamma:x1          gamma:z1          gamma:z2 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            0.2202            0.2118            0.8102            0.5814 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            0.2847            0.2210            0.7796            0.7081 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            sigma0            sigma1              tau0              tau1 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            0.8820            0.9703           -0.5129            0.5499 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            0.8658            0.8803           -0.3627            0.5540 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $fits$clayton</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Generalized Roy model with clayton copula dependence (Model C, ordered selection, probit)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Regimes: 2  n = 1500  logLik = -2504.3258  AIC = 5032.6516 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Regimes: 2  n = 500  logLik = -804.63595  AIC = 1633.2719 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> beta0:(Intercept)          beta0:x1 beta1:(Intercept)          beta1:x1 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            0.4604            0.3008            1.0099            0.5029 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            0.5010            0.3313            1.0991            0.5021 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gamma:(Intercept)          gamma:x1          gamma:z1          gamma:z2 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            0.2019            0.2165            0.8247            0.5967 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            0.2628            0.2373            0.8286            0.7320 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            sigma0            sigma1              tau0              tau1 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            0.7796            1.0180           -0.4307            0.4988 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            0.7802            0.9098           -0.3838            0.4628 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $best</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Generalized Roy model with clayton copula dependence (Model C, ordered selection, probit)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Regimes: 2  n = 1500  logLik = -2504.3258  AIC = 5032.6516 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Regimes: 2  n = 500  logLik = -804.63595  AIC = 1633.2719 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> beta0:(Intercept)          beta0:x1 beta1:(Intercept)          beta1:x1 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            0.4604            0.3008            1.0099            0.5029 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            0.5010            0.3313            1.0991            0.5021 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gamma:(Intercept)          gamma:x1          gamma:z1          gamma:z2 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            0.2019            0.2165            0.8247            0.5967 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            0.2628            0.2373            0.8286            0.7320 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            sigma0            sigma1              tau0              tau1 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            0.7796            1.0180           -0.4307            0.4988 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            0.7802            0.9098           -0.3838            0.4628 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

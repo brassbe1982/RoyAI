@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">RoyAI</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -84,7 +84,7 @@
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="roy_dynamic_sim.html">roy_dynamic_sim</a></span><span class="op">(</span><span class="fl">300</span>, T <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="roy_dynamic_sim.html">roy_dynamic_sim</a></span><span class="op">(</span><span class="fl">300</span>, n_periods <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="roy_dynamic.html">roy_dynamic</a></span><span class="op">(</span><span class="va">p</span>, cost <span class="op">=</span> <span class="op">~</span> <span class="va">x</span>, method <span class="op">=</span> <span class="st">"ccp"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>              mu0           sigma0             mu_k             sd_k </span>
@@ -95,7 +95,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span>       0.09782809 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Model E: dynamic Roy model with learning (CCP)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> N = 300 workers, T = 5 periods, beta = 0.95 (fixed), AI share 54.5%, logLik -1146.21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> N = 300 workers, 5 periods, beta = 0.95 (fixed), AI share 54.5%, logLik -1146.21</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>              mu0           sigma0             mu_k             sd_k </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           1.0061           0.2979           0.0472           0.2234 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          sigma_e              psi cost:(Intercept)           cost:x </span>

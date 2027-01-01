@@ -10,7 +10,7 @@ quadrature.
 ## Usage
 
 ``` r
-roy_dynamic_solve(par, T, beta = 0.95, grid = NULL, gh = 15)
+roy_dynamic_solve(par, n_periods, beta = 0.95, grid = NULL, gh = 15)
 ```
 
 ## Arguments
@@ -20,9 +20,9 @@ roy_dynamic_solve(par, T, beta = 0.95, grid = NULL, gh = 15)
   list with `sd_k`, `sigma_e`, `psi`, `lambda` (other elements are
   ignored)
 
-- T:
+- n_periods:
 
-  horizon
+  number of periods (the horizon)
 
 - beta:
 
@@ -38,14 +38,18 @@ roy_dynamic_solve(par, T, beta = 0.95, grid = NULL, gh = 15)
 
 ## Value
 
-list with `grid`, `dv` (array `T x (T+1) x length(grid)` of
-`v_1 - v_0`), `Vbar` (expected value functions) and inputs
+list with `grid` (numeric vector), `dv` (array of dimension
+`n_periods x (n_periods + 1) x length(grid)`: the choice-specific value
+difference `v_1 - v_0` by period, number of past AI periods plus one,
+and grid point; `NA` for states that cannot be reached), `Vbar` (array
+of the expected value functions) and the inputs `n_periods`, `beta` and
+`par`
 
 ## Examples
 
 ``` r
 sol <- roy_dynamic_solve(list(sd_k = 0.25, sigma_e = 0.3, psi = 0.05,
-                              lambda = 0.1), T = 5)
+                              lambda = 0.1), n_periods = 5)
 dim(sol$dv)
 #> [1]   5   6 161
 ```

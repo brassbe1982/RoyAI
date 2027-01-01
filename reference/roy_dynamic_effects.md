@@ -32,7 +32,7 @@ data.frame, one row per period
 
 ``` r
 set.seed(2)
-p <- roy_dynamic_sim(300, T = 5)
+p <- roy_dynamic_sim(300, n_periods = 5)
 fit <- roy_dynamic(p, cost = ~ x, method = "ccp")
 roy_dynamic_effects(fit)
 #>   t  share_ai        ATE        ATT        ATU  naive_gap option_value_adopters

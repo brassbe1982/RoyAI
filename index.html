@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">RoyAI</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -141,7 +141,7 @@
 <span><span class="va">fitD</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/roy_continuous.html">roy_continuous</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x1</span>, <span class="va">a</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">z1</span> <span class="op">+</span> <span class="va">z2</span>, data <span class="op">=</span> <span class="va">d</span>, family <span class="op">=</span> <span class="st">"frank"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/roy_continuous_effects.html">roy_continuous_effects</a></span><span class="op">(</span><span class="va">fitD</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/roy_dynamic_sim.html">roy_dynamic_sim</a></span><span class="op">(</span><span class="fl">1000</span>, T <span class="op">=</span> <span class="fl">10</span>, psi <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/roy_dynamic_sim.html">roy_dynamic_sim</a></span><span class="op">(</span><span class="fl">1000</span>, n_periods <span class="op">=</span> <span class="fl">10</span>, psi <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span>
 <span><span class="va">fitE</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/roy_dynamic.html">roy_dynamic</a></span><span class="op">(</span><span class="va">p</span>, cost <span class="op">=</span> <span class="op">~</span> <span class="va">x</span>, method <span class="op">=</span> <span class="st">"nfxp"</span><span class="op">)</span>   <span class="co"># or "ccp"</span></span>
 <span><span class="fu"><a href="reference/roy_dynamic_effects.html">roy_dynamic_effects</a></span><span class="op">(</span><span class="va">fitE</span><span class="op">)</span></span></code></pre></div>
 <p>Monte Carlo checks of both models: <code>inst/montecarlo-DE/</code> (README there).</p>

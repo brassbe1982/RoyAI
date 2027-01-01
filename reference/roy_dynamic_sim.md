@@ -1,7 +1,7 @@
 # Simulate a panel from Model E
 
-Simulates `N` workers over `T` periods from the dynamic Roy model with
-Kalman learning and learning by doing, solving the model by
+Simulates `N` workers over `n_periods` periods from the dynamic Roy
+model with Kalman learning and learning by doing, solving the model by
 [`roy_dynamic_solve()`](https://brassbe1982.github.io/RoyAI/reference/roy_dynamic_solve.md).
 The cost of AI use is `cost[1] + cost[2] * x` with `x ~ N(0, 1)` a
 time-invariant worker covariate.
@@ -11,7 +11,7 @@ time-invariant worker covariate.
 ``` r
 roy_dynamic_sim(
   N,
-  T = 10,
+  n_periods = 10,
   mu0 = 1,
   sigma0 = 0.3,
   mu_k = 0,
@@ -30,9 +30,9 @@ roy_dynamic_sim(
 
   workers
 
-- T:
+- n_periods:
 
-  periods
+  number of periods
 
 - mu0, sigma0:
 
@@ -71,7 +71,7 @@ long data.frame with `id`, `t`, `s`, `y`, `x`, potential outcomes `y0`,
 
 ``` r
 set.seed(1)
-p <- roy_dynamic_sim(200, T = 5)
+p <- roy_dynamic_sim(200, n_periods = 5)
 head(p)
 #>     id t s         y          x        y0        y1     kappa           m n
 #> 1    1 1 0 1.0231909 -0.6264538 1.0231909 0.8900800 0.1023505  0.00000000 0

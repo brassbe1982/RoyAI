@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">RoyAI</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,14 @@
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A character vector.</p>
+    <p>A character vector of length 5.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p><code>roy_copula_families</code> is an object, not a function: a character
+vector of length 5 with the names of the copula families (<code>"gaussian"</code>,
+<code>"t"</code>, <code>"clayton"</code>, <code>"gumbel"</code>, <code>"frank"</code>). Each name is a valid value of the
+<code>family</code> argument of <code><a href="roy_copula_fit.html">roy_copula_fit()</a></code>.</p>
     </div>
 
     <div class="section level2">

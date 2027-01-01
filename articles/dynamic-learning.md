@@ -8,7 +8,7 @@ therefore has value beyond this period’s pay.
 
 library(RoyAI)
 set.seed(2)
-p <- roy_dynamic_sim(600, T = 8, psi = 0.05)
+p <- roy_dynamic_sim(600, n_periods = 8, psi = 0.05)
 head(p)
 #>      id t s         y          x        y0        y1     kappa            m n
 #> 1     1 1 1 0.8618622 -0.8969145 0.7458267 0.8618622 -0.278768  0.000000000 0
@@ -37,7 +37,7 @@ likelihood and gives full-information standard errors.
 fit <- roy_dynamic(p, cost = ~ x, method = "ccp")
 fit
 #> Model E: dynamic Roy model with learning (CCP)
-#> N = 600 workers, T = 8 periods, beta = 0.95 (fixed), AI share 64.2%, logLik -3057.37
+#> N = 600 workers, 8 periods, beta = 0.95 (fixed), AI share 64.2%, logLik -3057.37
 #>              mu0           sigma0             mu_k             sd_k 
 #>           1.0006           0.2999           0.0182           0.2433 
 #>          sigma_e              psi cost:(Intercept)           cost:x 

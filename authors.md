@@ -38,12 +38,12 @@ https://brassbe1982-bdlweb.share.connect.posit.cloud/research/ai-graduate-labor-
 
 Niankara I (2026). *RoyAI: Generalized Roy Models of Human-AI
 Complementarity and Endogenous Selection*. BRASS Digital Lab. R package
-version 0.3.0.
+version 0.3.1.
 
     @Manual{RoyAI,
       title = {RoyAI: Generalized Roy Models of Human-AI Complementarity and Endogenous Selection},
       author = {Ibrahim Niankara},
       organization = {BRASS Digital Lab},
       year = {2026},
-      note = {R package version 0.3.0},
+      note = {R package version 0.3.1},
     }

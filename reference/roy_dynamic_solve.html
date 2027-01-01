@@ -15,7 +15,7 @@ gain. Expectations over the next signal use Gauss-Hermite quadrature."></head><b
 
     <a class="navbar-brand me-2" href="../index.html">RoyAI</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,7 +54,7 @@ gain. Expectations over the next signal use Gauss-Hermite quadrature.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">roy_dynamic_solve</span><span class="op">(</span><span class="va">par</span>, <span class="cn">T</span>, beta <span class="op">=</span> <span class="fl">0.95</span>, grid <span class="op">=</span> <span class="cn">NULL</span>, gh <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">roy_dynamic_solve</span><span class="op">(</span><span class="va">par</span>, <span class="va">n_periods</span>, beta <span class="op">=</span> <span class="fl">0.95</span>, grid <span class="op">=</span> <span class="cn">NULL</span>, gh <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -66,8 +66,8 @@ gain. Expectations over the next signal use Gauss-Hermite quadrature.</p>
 (other elements are ignored)</p></dd>
 
 
-<dt id="arg-t">T<a class="anchor" aria-label="anchor" href="#arg-t"></a></dt>
-<dd><p>horizon</p></dd>
+<dt id="arg-n-periods">n_periods<a class="anchor" aria-label="anchor" href="#arg-n-periods"></a></dt>
+<dd><p>number of periods (the horizon)</p></dd>
 
 
 <dt id="arg-beta">beta<a class="anchor" aria-label="anchor" href="#arg-beta"></a></dt>
@@ -84,14 +84,17 @@ gain. Expectations over the next signal use Gauss-Hermite quadrature.</p>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>list with <code>grid</code>, <code>dv</code> (array <code>T x (T+1) x length(grid)</code> of
-<code>v_1 - v_0</code>), <code>Vbar</code> (expected value functions) and inputs</p>
+    <p>list with <code>grid</code> (numeric vector), <code>dv</code> (array of dimension
+<code>n_periods x (n_periods + 1) x length(grid)</code>: the choice-specific value
+difference <code>v_1 - v_0</code> by period, number of past AI periods plus one, and
+grid point; <code>NA</code> for states that cannot be reached), <code>Vbar</code> (array of the
+expected value functions) and the inputs <code>n_periods</code>, <code>beta</code> and <code>par</code></p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">sol</span> <span class="op">&lt;-</span> <span class="fu">roy_dynamic_solve</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>sd_k <span class="op">=</span> <span class="fl">0.25</span>, sigma_e <span class="op">=</span> <span class="fl">0.3</span>, psi <span class="op">=</span> <span class="fl">0.05</span>,</span></span>
-<span class="r-in"><span>                              lambda <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>, T <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                              lambda <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span>, n_periods <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">sol</span><span class="op">$</span><span class="va">dv</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]   5   6 161</span>
 </code></pre></div>

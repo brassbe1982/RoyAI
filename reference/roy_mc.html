@@ -11,7 +11,7 @@ level Wald intervals for every parameter present in truth."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">RoyAI</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -99,27 +99,27 @@ and <code>se</code> (R x p matrices) and <code>failures</code>.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="va">mc</span> <span class="op">&lt;-</span> <span class="fu">roy_mc</span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="roy_sim_A.html">roy_sim_A</a></span><span class="op">(</span><span class="fl">1000</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>             <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="roy.html">roy</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span>, <span class="va">d</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span> <span class="op">+</span> <span class="va">z</span>, data <span class="op">=</span> <span class="va">d</span><span class="op">)</span>, R <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># few replications of the fast two-step estimator; use R = 500 or more in research</span></span></span>
+<span class="r-in"><span><span class="va">mc</span> <span class="op">&lt;-</span> <span class="fu">roy_mc</span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="fu"><a href="roy_sim_A.html">roy_sim_A</a></span><span class="op">(</span><span class="fl">500</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>             <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="roy.html">roy</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span>, <span class="va">d</span> <span class="op">~</span> <span class="va">x1</span> <span class="op">+</span> <span class="va">x2</span> <span class="op">+</span> <span class="va">z</span>, data <span class="op">=</span> <span class="va">d</span>, method <span class="op">=</span> <span class="st">"twostep"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>             R <span class="op">=</span> <span class="fl">10</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">mc</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> RoyAI Monte Carlo: 20 replications, 0 failed; coverage at 0.95 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> RoyAI Monte Carlo: 10 replications, 0 failed; coverage at 0.95 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        parameter truth   mean   bias    sd  rmse mean_se coverage</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  sel:(Intercept)  -0.2 -0.201 -0.001 0.066 0.064   0.064     0.90</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           sel:x1   0.4  0.430  0.030 0.036 0.046   0.048     1.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           sel:x2   0.2  0.207  0.007 0.081 0.079   0.090     1.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            sel:z   0.8  0.790 -0.010 0.060 0.059   0.054     1.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   y0:(Intercept)   1.0  1.038  0.038 0.057 0.067   0.090     1.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            y0:x1   0.5  0.511  0.011 0.045 0.045   0.048     0.90</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            y0:x2   0.3  0.288 -0.012 0.066 0.065   0.086     1.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   y1:(Intercept)   1.4  1.370 -0.030 0.146 0.145   0.131     0.90</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            y1:x1   0.8  0.800  0.000 0.072 0.070   0.062     0.95</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            y1:x2   0.3  0.287 -0.013 0.123 0.120   0.110     1.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           sigma0   1.0  0.989 -0.011 0.035 0.036   0.033     0.95</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           sigma1   1.2  1.214  0.014 0.056 0.056   0.048     0.90</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             rho0  -0.3 -0.263  0.037 0.095 0.099   0.117     1.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             rho1   0.4  0.432  0.032 0.100 0.102   0.104     0.90</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  sel:(Intercept)  -0.2 -0.162  0.038 0.092 0.095   0.090      0.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           sel:x1   0.4  0.410  0.010 0.051 0.050   0.068      1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           sel:x2   0.2  0.121 -0.079 0.131 0.148   0.128      0.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            sel:z   0.8  0.828  0.028 0.067 0.069   0.079      1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   y0:(Intercept)   1.0  0.995 -0.005 0.165 0.156   0.125      0.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            y0:x1   0.5  0.500  0.000 0.041 0.039   0.064      1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            y0:x2   0.3  0.366  0.066 0.107 0.121   0.120      0.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   y1:(Intercept)   1.4  1.429  0.029 0.106 0.105   0.187      1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            y1:x1   0.8  0.804  0.004 0.080 0.076   0.086      1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            y1:x2   0.3  0.282 -0.018 0.120 0.115   0.155      1.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           sigma0   1.0  0.979 -0.021 0.045 0.047     NaN      NaN</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           sigma1   1.2  1.197 -0.003 0.064 0.061     NaN      NaN</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             rho0  -0.3 -0.249  0.051 0.226 0.221     NaN      NaN</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             rho1   0.4  0.395 -0.005 0.120 0.114     NaN      NaN</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

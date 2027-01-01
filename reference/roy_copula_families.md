@@ -8,7 +8,15 @@ time by
 
 ## Format
 
-A character vector.
+A character vector of length 5.
+
+## Value
+
+`roy_copula_families` is an object, not a function: a character vector
+of length 5 with the names of the copula families (`"gaussian"`, `"t"`,
+`"clayton"`, `"gumbel"`, `"frank"`). Each name is a valid value of the
+`family` argument of
+[`roy_copula_fit()`](https://brassbe1982.github.io/RoyAI/reference/roy_copula_fit.md).
 
 ## Examples
 
