@@ -26,12 +26,10 @@ list(table, fits, best)
 Fit every copula family and rank them by AIC/BIC
 }
 \examples{
-\donttest{
 set.seed(2)
-d <- roy_copula_sim(1500, list(c(0.5, 0.3), c(1, 0.5)), c(0.2, 0.3, 0.8, 0.6),
+d <- roy_copula_sim(500, list(c(0.5, 0.3), c(1, 0.5)), c(0.2, 0.3, 0.8, 0.6),
                     c(0.8, 1), c(-0.4, 0.5), "clayton")
 sel <- roy_copula_select(y ~ x1, s ~ x1 + z1 + z2, d,
                          families = c("gaussian", "clayton"))
 sel
-}
 }

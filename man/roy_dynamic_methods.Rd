@@ -38,7 +38,7 @@ Methods for Model E fits
 }
 \examples{
 set.seed(2)
-p <- roy_dynamic_sim(300, T = 5)
+p <- roy_dynamic_sim(300, n_periods = 5)
 fit <- roy_dynamic(p, cost = ~ x, method = "ccp")
 coef(fit)
 summary(fit)

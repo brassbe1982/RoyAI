@@ -15,3 +15,5 @@
 ^docs$
 ^pkgdown$
 ^vignettes/articles$
+^inst/scripts$
+^inst/montecarlo[^/]*/.*\.(R|sh)$

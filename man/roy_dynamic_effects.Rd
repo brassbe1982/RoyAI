@@ -25,7 +25,7 @@ worker (\code{beta = 0}) at the same states.
 }
 \examples{
 set.seed(2)
-p <- roy_dynamic_sim(300, T = 5)
+p <- roy_dynamic_sim(300, n_periods = 5)
 fit <- roy_dynamic(p, cost = ~ x, method = "ccp")
 roy_dynamic_effects(fit)
 }

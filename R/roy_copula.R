@@ -205,7 +205,7 @@ copula_hfunc2 <- function(u, v, cp) {
 # ---- log-likelihood -----------------------------------------------------------
 .roy_loglik_i <- function(par, y, X, Z, s, sp) {
   th <- .roy_unpack(par, sp)
-  F <- .linkfun(sp$link)
+  link_cdf <- .linkfun(sp$link)
   if (sp$type == "ordered") zg <- drop(Z %*% th$gamma) else P <- .mnl_prob(Z, th$gamma)
   ll <- numeric(length(y))
   for (j in seq_len(sp$J)) {
@@ -217,8 +217,8 @@ copula_hfunc2 <- function(u, v, cp) {
     cp <- copula_par(sp$family, th$tau[j], th$nu)
     if (sp$type == "ordered") {
       # P(kappa_j < Z'g + V <= kappa_{j+1} | U_j) on the W = F(V) scale
-      hhi <- if (j < sp$J) copula_hfunc(F(th$kappa[j + 1] - zg[idx]), u, cp) else 1
-      hlo <- if (j > 1)    copula_hfunc(F(th$kappa[j]     - zg[idx]), u, cp) else 0
+      hhi <- if (j < sp$J) copula_hfunc(link_cdf(th$kappa[j + 1] - zg[idx]), u, cp) else 1
+      hlo <- if (j > 1)    copula_hfunc(link_cdf(th$kappa[j]     - zg[idx]), u, cp) else 0
       pr  <- hhi - hlo
     } else {
       # Lee: S = j iff T_j > 1 - P_j, (U_j, T_j) ~ C_j  (tau_j > 0: high-U_j
@@ -389,13 +389,13 @@ roy_copula_fit <- function(outcome, selection, data,
 #' roy_twostep(d$y, X, Z, d$s, sp)
 #' @export
 roy_twostep <- function(y, X, Z, s, sp) {
-  J <- sp$J; F <- .linkfun(sp$link)
+  J <- sp$J; link_cdf <- .linkfun(sp$link)
   if (sp$type == "ordered") {
     nll_op <- function(p) {
       g <- p[seq_len(sp$kz$k)]
       kap <- c(-Inf, 0, if (J > 2) cumsum(exp(p[sp$kz$k + seq_len(J - 2)])), Inf)
       zg <- drop(Z %*% g)
-      pr <- F(kap[s + 2] - zg) - F(kap[s + 1] - zg)
+      pr <- link_cdf(kap[s + 2] - zg) - link_cdf(kap[s + 1] - zg)
       -sum(log(pmax(pr, 1e-300)))
     }
     op <- stats::optim(c(rep(0, sp$kz$k), rep(0, max(J - 2, 0))), nll_op, method = "BFGS")$par
@@ -416,8 +416,8 @@ roy_twostep <- function(y, X, Z, s, sp) {
     idx <- s == j - 1
     if (sp$type == "ordered") {
       # E[V* | a < V <= b] with V* = Phi^{-1}(F(V)) (normal scores of W)
-      a <- stats::qnorm(.clamp01(F(kap[j] - zg[idx])))
-      bb <- stats::qnorm(.clamp01(F(kap[j + 1] - zg[idx])))
+      a <- stats::qnorm(.clamp01(link_cdf(kap[j] - zg[idx])))
+      bb <- stats::qnorm(.clamp01(link_cdf(kap[j + 1] - zg[idx])))
       lam <- (stats::dnorm(a) - stats::dnorm(bb)) /
              pmax(stats::pnorm(bb) - stats::pnorm(a), 1e-12)
     } else {
@@ -508,14 +508,12 @@ print.summary.roy_copula <- function(x, ...) {
 #' @param ... passed to [roy_copula_fit()]
 #' @return list(table, fits, best)
 #' @examples
-#' \donttest{
 #' set.seed(2)
-#' d <- roy_copula_sim(1500, list(c(0.5, 0.3), c(1, 0.5)), c(0.2, 0.3, 0.8, 0.6),
+#' d <- roy_copula_sim(500, list(c(0.5, 0.3), c(1, 0.5)), c(0.2, 0.3, 0.8, 0.6),
 #'                     c(0.8, 1), c(-0.4, 0.5), "clayton")
 #' sel <- roy_copula_select(y ~ x1, s ~ x1 + z1 + z2, d,
 #'                          families = c("gaussian", "clayton"))
 #' sel
-#' }
 #' @export
 roy_copula_select <- function(outcome, selection, data,
                               families = roy_copula_families, ...) {

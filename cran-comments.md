@@ -1,14 +1,32 @@
 ## Resubmission
 
-This is a resubmission of RoyAI 0.3.0. In the first submission the DOI for
-Bourguignon, Fournier and Gurgand (2007) was wrong and returned 404. It is now
-corrected to <doi:10.1111/j.1467-6419.2007.00503.x> (Journal of Economic
-Surveys 21(1), 174-205) in DESCRIPTION and in man/RoyAI-package.Rd. All
-other DOIs were checked with `urlchecker::url_check()`. Nothing else changed.
+This is a resubmission. Thank you for the review of RoyAI 0.3.0 (Konstanze
+Lauseker, 22 December 2026). Version 0.3.1 makes these changes:
+
+* T and F: the argument `T` of `roy_dynamic_solve()` and `roy_dynamic_sim()` is
+  renamed `n_periods`, and no object, argument or list element in the package
+  is called `T` or `F` any more.
+* `\value`: added to `roy_copula_families.Rd`, with the class and the meaning
+  of the object. Every other help page of an exported object has `\value`.
+* `\dontrun{}`: no longer used. The example of `read_soc_2010_2018()` now runs
+  on a small file shipped in `inst/extdata`. The example of
+  `download_piaac_puf()` is in `\donttest{}` because it downloads about 13 MB;
+  if the server cannot be reached the function gives a message, not an error.
+  The two other examples that were in `\donttest{}` were shortened and unwrapped.
+* Writing files: `download_piaac_puf()` had the default `dest = "."`. The
+  default is removed, so the user must name the folder. It is the only
+  function that writes files for the user. Examples and tests write
+  to `tempdir()` only; the vignette writes no files.
+* options(), par(), working directory: the only change to any of them in the
+  package's functions is `options(timeout = )` in `download_piaac_puf()`, which
+  is reset by an immediate `on.exit()`. Examples, tests and the vignette
+  change none of them. The research scripts in `inst/scripts` and
+  `inst/montecarlo*`, which did write files and set `par()` and `options()`,
+  are no longer in the package.
 
 ## Submission
 
-This is a first submission of RoyAI (version 0.3.0).
+RoyAI is a new package; no version of it is on CRAN yet.
 
 RoyAI estimates generalized Roy selection models of human-AI complementarity:
 binary, multinomial and ordered copula Roy models, a copula model for
@@ -18,17 +36,9 @@ effects.
 
 ## Test environments
 
-* Ubuntu 24.04, R 4.3.3: `R CMD check --as-cran` on the tarball built by
-  `R CMD build`: Status OK.
-* Windows 11 (maintainer's machine, R 4.6.2 ucrt): `R CMD check --as-cran`
-  on the submitted tarball: Status OK (0 errors, 0 warnings, 0 notes).
-  Complete test suite with `NOT_CRAN = "true"`: 171 expectations, 0 failures.
-* GitHub Actions (`R CMD check --no-manual`, complete test suite with
-  `NOT_CRAN = "true"`): Windows, macOS and Ubuntu with R release, devel and
-  oldrel-1, <https://github.com/brassbe1982/RoyAI/actions>:
-  all 9 jobs passed (0 errors, 0 warnings) on 2026-11-26.
-* win-builder, R-devel (2026-11-17 r90926 ucrt): 1 NOTE (new submission;
-  see below).
+* Ubuntu 24.04, R 4.3.3: `R CMD check --as-cran --run-donttest` on the tarball
+  built by `R CMD build`: Status OK. Complete test suite with
+  `NOT_CRAN = "true"`: 178 expectations, 0 failures.
 
 ## R CMD check results
 
@@ -46,20 +56,17 @@ terms of the field (copula).
 
 ## Timing
 
-The complete check takes about 2 minutes: examples 14 seconds (26 seconds
-with `--run-donttest`), tests 23 seconds, vignette 35 seconds. The ten
-slowest test blocks (about 100 seconds in total) call
-`testthat::skip_on_cran()`; they run when `NOT_CRAN` is `"true"` and pass.
+On the machine above: examples 34 seconds, tests 50 seconds, vignette 85
+seconds. No example takes more than 5 seconds. The ten slowest test blocks
+call `testthat::skip_on_cran()`; they run when `NOT_CRAN` is `"true"` and pass.
 
 ## Other
 
 * No compiled code. Imports only stats, utils and numDeriv. Packages in
   Suggests are used conditionally.
 * Examples, tests and the vignette use one core.
-* Examples that need the internet (`download_piaac_puf()`) or a file
-  distributed by the U.S. Bureau of Labor Statistics
-  (`read_soc_2010_2018()`) are wrapped in `\dontrun{}`; every other exported
-  function has an example that runs.
+* Every exported function has an example. Only `download_piaac_puf()`, which
+  needs the internet, has its example in `\donttest{}`.
 * Nothing is written outside `tempdir()`; the example of `read_piaac_puf()`
   writes a small file to `tempdir()` and deletes it.
 * Source and issue tracker: <https://github.com/brassbe1982/RoyAI>.

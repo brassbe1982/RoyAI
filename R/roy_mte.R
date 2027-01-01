@@ -78,10 +78,10 @@ copula_cond_mean <- function(w, cp, sigma = 1) {
 # Regime intervals on the selection-uniform scale: S = s iff a_s < W <= b_s
 .roy_intervals <- function(theta, Z, link) {
   zg <- drop(Z %*% theta$gamma)
-  F <- if (link == "probit") stats::pnorm else stats::plogis
+  link_cdf <- if (link == "probit") stats::pnorm else stats::plogis
   J <- length(theta$kappa) - 1
-  a <- sapply(seq_len(J), function(j) if (j == 1) rep(0, length(zg)) else F(theta$kappa[j] - zg))
-  b <- sapply(seq_len(J), function(j) if (j == J) rep(1, length(zg)) else F(theta$kappa[j + 1] - zg))
+  a <- sapply(seq_len(J), function(j) if (j == 1) rep(0, length(zg)) else link_cdf(theta$kappa[j] - zg))
+  b <- sapply(seq_len(J), function(j) if (j == J) rep(1, length(zg)) else link_cdf(theta$kappa[j + 1] - zg))
   list(a = matrix(a, ncol = J), b = matrix(b, ncol = J))
 }
 
@@ -214,11 +214,11 @@ roy_late <- function(fit, instrument, from = 0, to = 1, data = NULL, se = TRUE) 
   tz <- stats::delete.response(stats::terms(fit$selection))
   Z0 <- stats::model.matrix(tz, d0); Z1 <- stats::model.matrix(tz, d1)
   X  <- stats::model.matrix(stats::delete.response(stats::terms(fit$outcome)), data)
-  F <- if (.fit_link(fit) == "probit") stats::pnorm else stats::plogis
+  link_cdf <- if (.fit_link(fit) == "probit") stats::pnorm else stats::plogis
   f <- function(p) {
     th <- .roy_unpack(p, fit$sp)
     mg <- .roy_mgrid(th, fit$family, 2)
-    P0 <- F(drop(Z0 %*% th$gamma)); P1 <- F(drop(Z1 %*% th$gamma))
+    P0 <- link_cdf(drop(Z0 %*% th$gamma)); P1 <- link_cdf(drop(Z1 %*% th$gamma))
     Gf <- function(P) -.interp_M(mg[[2]], 1 - P) + .interp_M(mg[[1]], 1 - P)
     xdb <- drop(X %*% (th$beta[[2]] - th$beta[[1]]))
     c(LATE = sum((P1 - P0) * xdb + Gf(P1) - Gf(P0)) / sum(P1 - P0),
@@ -277,11 +277,11 @@ roy_te_truth <- function(beta, gamma, sigma, tau, family, nu = NULL,
   }
   if (J == 2) { out["ATT"] <- out["TT_s1"]; out["ATU"] <- out["TT_s0"]; out <- out[c("ATE", "ATT", "ATU")] }
   if (!is.null(instrument) && J == 2) {
-    F <- if (link == "probit") stats::pnorm else stats::plogis
+    link_cdf <- if (link == "probit") stats::pnorm else stats::plogis
     c0 <- covariates; c1 <- covariates; c0[[instrument]] <- 0; c1[[instrument]] <- 1
     Z0 <- cbind(1, as.matrix(c0[, seq_len(length(gamma) - 1), drop = FALSE]))
     Z1 <- cbind(1, as.matrix(c1[, seq_len(length(gamma) - 1), drop = FALSE]))
-    P0 <- F(drop(Z0 %*% gamma)); P1 <- F(drop(Z1 %*% gamma))
+    P0 <- link_cdf(drop(Z0 %*% gamma)); P1 <- link_cdf(drop(Z1 %*% gamma))
     Gf <- function(P) -.interp_M(mg[[2]], 1 - P) + .interp_M(mg[[1]], 1 - P)
     out["LATE"] <- sum((P1 - P0) * xdb + Gf(P1) - Gf(P0)) / sum(P1 - P0)
   }

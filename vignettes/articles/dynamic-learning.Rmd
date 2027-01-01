@@ -13,7 +13,7 @@ value beyond this period's pay.
 ```{r}
 library(RoyAI)
 set.seed(2)
-p <- roy_dynamic_sim(600, T = 8, psi = 0.05)
+p <- roy_dynamic_sim(600, n_periods = 8, psi = 0.05)
 head(p)
 round(tapply(p$s, p$t, mean), 2)   # share using AI, by period
 ```

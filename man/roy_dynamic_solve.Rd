@@ -4,13 +4,13 @@
 \alias{roy_dynamic_solve}
 \title{Solve Model E by backward induction}
 \usage{
-roy_dynamic_solve(par, T, beta = 0.95, grid = NULL, gh = 15)
+roy_dynamic_solve(par, n_periods, beta = 0.95, grid = NULL, gh = 15)
 }
 \arguments{
 \item{par}{list with \code{sd_k}, \code{sigma_e}, \code{psi}, \code{lambda}
 (other elements are ignored)}
 
-\item{T}{horizon}
+\item{n_periods}{number of periods (the horizon)}
 
 \item{beta}{discount factor}
 
@@ -19,8 +19,11 @@ roy_dynamic_solve(par, T, beta = 0.95, grid = NULL, gh = 15)
 \item{gh}{number of Gauss-Hermite nodes}
 }
 \value{
-list with \code{grid}, \code{dv} (array \verb{T x (T+1) x length(grid)} of
-\code{v_1 - v_0}), \code{Vbar} (expected value functions) and inputs
+list with \code{grid} (numeric vector), \code{dv} (array of dimension
+\verb{n_periods x (n_periods + 1) x length(grid)}: the choice-specific value
+difference \code{v_1 - v_0} by period, number of past AI periods plus one, and
+grid point; \code{NA} for states that cannot be reached), \code{Vbar} (array of the
+expected value functions) and the inputs \code{n_periods}, \code{beta} and \code{par}
 }
 \description{
 Solves the finite-horizon dynamic Roy model of the monograph (Section 5.5)
@@ -31,6 +34,6 @@ gain. Expectations over the next signal use Gauss-Hermite quadrature.
 }
 \examples{
 sol <- roy_dynamic_solve(list(sd_k = 0.25, sigma_e = 0.3, psi = 0.05,
-                              lambda = 0.1), T = 5)
+                              lambda = 0.1), n_periods = 5)
 dim(sol$dv)
 }
