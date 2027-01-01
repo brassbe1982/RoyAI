@@ -39,6 +39,12 @@ effects.
 * Ubuntu 24.04, R 4.3.3: `R CMD check --as-cran --run-donttest` on the tarball
   built by `R CMD build`: Status OK. Complete test suite with
   `NOT_CRAN = "true"`: 178 expectations, 0 failures.
+* Windows 11 x64 (maintainer's machine), R 4.6.2 ucrt: `R CMD check --as-cran
+  --run-donttest`: 0 errors, 0 warnings, 2 notes (see below).
+* win-builder, R-devel (2026-12-27 r91164 ucrt): 0 errors, 0 warnings, 1 note
+  (see below).
+* GitHub Actions (`R CMD check --no-manual`, complete test suite): Windows,
+  macOS and Ubuntu with R release, devel and oldrel-1: all 9 jobs passed.
 
 ## R CMD check results
 
@@ -50,9 +56,17 @@ effects.
 
   This is a first submission.
 
+  On Windows and win-builder this note also listed
+  `https://ieeexplore.ieee.org/document/11450624` in `inst/CITATION` (status
+  202). That URL has since been removed; the entry keeps its DOI.
+
+The second note on the Windows machine only,
+`checking for detritus in the temp directory ... 'lastMiKTeXException'`,
+is a file left by the local MiKTeX installation, not by the package.
+
 Words in DESCRIPTION that a spell checker may flag are proper names
-(Bourguignon, Dubin, Fournier, Gurgand, Hotz, McFadden, Niankara, Roy) or
-terms of the field (copula).
+(Bourguignon, Dubin, Fournier, Gurgand, Heckman, Hotz, Niankara), "et al.", or
+terms of the field (complementarity, pluggable).
 
 ## Timing
 
