@@ -2,11 +2,12 @@
 ROYAI_ROOT <- Sys.getenv("ROYAI_ROOT", ".")
 # WBES copula Roy model (Model A): outcome = relative log labour productivity (lp) or wage (lw);
 # selection on the extended controls + leave-one-out peer-adoption instrument z.
-# Random subsample of firms with a valid instrument (n = NSUB) to keep each fit tractable.
+# Random subsample of firms with a valid instrument (size set by the environment variable NSUB) to keep each fit tractable.
 # Usage: Rscript wbes_copula.R <family> <outcome> <delta>
 suppressPackageStartupMessages(library(RoyAI))
 source(file.path(ROYAI_ROOT, "RoyAI-data/results/wbes/scripts/wbes_prep.R"))
-a <- commandArgs(TRUE); fam <- a[1]; y <- a[2]; dl <- as.numeric(a[3]); NSUB <- as.integer(Sys.getenv("NSUB", "20000"))
+a <- commandArgs(TRUE); fam <- a[1]; y <- a[2]; dl <- as.numeric(a[3]); NSUB <- as.integer(Sys.getenv("NSUB"))
+if (is.na(NSUB)) stop("set the environment variable NSUB to the subsample size")
 OUT <- file.path(ROYAI_ROOT, "RoyAI-data/results/wbes/copula"); dir.create(OUT, showWarnings = FALSE)
 fn <- file.path(OUT, sprintf("%s_%s_d%.2f.rds", fam, y, dl)); if (file.exists(fn)) quit()
 d <- wbes_prep(); d <- d[!is.na(z)]; set.seed(20261125); d <- as.data.frame(d[sample.int(nrow(d), min(NSUB, nrow(d)))])

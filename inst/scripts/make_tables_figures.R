@@ -1,4 +1,4 @@
-# Build LaTeX tables and PDF figures for the Labour Economics manuscript from
+# Build LaTeX tables and PDF figures from
 # the saved results of run_piaac_labour.R and run_piaac_sensitivity.R.
 # Usage: Rscript make_tables_figures.R <out_dir> <tables_dir> <figures_dir>
 suppressPackageStartupMessages(library(RoyAI))

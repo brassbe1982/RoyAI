@@ -1,4 +1,4 @@
-# Model C Monte Carlo (Paper 1, Section 7)
+# Model C Monte Carlo
 
 The scripts named here are in the GitHub repository only, not in the installed
 package: <https://github.com/brassbe1982/RoyAI/tree/main/inst/montecarlo>.

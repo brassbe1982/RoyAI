@@ -1,4 +1,4 @@
-# RoyAI, Labour Economics application: copula generalized Roy model on
+# RoyAI, labour market application: copula generalized Roy model on
 # PIAAC Cycle 2 (2023) public-use files linked to occupational AI exposure.
 #
 # Usage: Rscript run_piaac_labour.R <puf_dir> <exposure_isco08_2d.csv> <out_dir> [cores]
@@ -8,7 +8,7 @@
 # within-country tercile ("AI-ready work"). Outcome: log hourly earnings incl.
 # bonuses (PPP USD). Controls: literacy (PV), schooling, age, age^2, female,
 # country and 2-digit occupation effects. Excluded from the outcome equation:
-# ICT use at home (ICTHOMEC2), an assumption that the paper discusses.
+# ICT use at home (ICTHOMEC2), an assumption to be defended.
 # Secondary: ordered 3-regime model on all occupations (human-only <
 # AI-augmented < AI-dominant, from the exposure x complementarity split).
 suppressPackageStartupMessages(library(RoyAI))
@@ -186,7 +186,7 @@ res$J3 <- cache("J3", pmap(unique(c("gaussian", best)), function(fam) {
 saveRDS(res, file.path(out_dir, "piaac_labour_results.rds"))
 sink(file.path(out_dir, "piaac_labour_results.txt"))
 op <- options(width = 140, digits = 4)
-cat("RoyAI Labour Economics application: PIAAC Cycle 2 x AI exposure\n\n")
+cat("RoyAI labour market application: PIAAC Cycle 2 x AI exposure\n\n")
 str(res$sample[c("n", "occ2", "share_d")]); print(res$sample$by_country); print(res$sample$notes)
 cat("\n== Descriptives (PV1) ==\n"); print(res$desc)
 cat("\n== OLS coefficient on d ==\n"); print(res$ols)

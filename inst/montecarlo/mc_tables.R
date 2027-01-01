@@ -1,5 +1,5 @@
 # =============================================================================
-# Summarise the Model C Monte Carlo: tables (CSV + LaTeX) and figures for Paper 1
+# Summarise the Model C Monte Carlo: tables (CSV + LaTeX) and figures
 # Usage: Rscript mc_tables.R      (reads results/raw/*.rds, writes results/)
 # Works on partial results: cells that have not finished are skipped.
 # =============================================================================

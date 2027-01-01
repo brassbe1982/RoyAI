@@ -1,5 +1,5 @@
 # =============================================================================
-# Monte Carlo study for Model C (copula generalized Roy model) -- Paper 1
+# Monte Carlo study for Model C (copula generalized Roy model)
 # -----------------------------------------------------------------------------
 # Usage:  Rscript mc_copula.R <design> [cores]
 #   design = main_small | main_large | misspec | j3 | weakiv | all
